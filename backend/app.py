@@ -41,8 +41,9 @@ def fetch_mappings(token):
     resp = requests.get(f"{API_BASE}/mappings/", headers=headers)
     if resp.status_code == 200:
         return resp.json()
-    st.error("Failed to fetch mappings")
-    return []
+    else:
+        st.error("Failed to fetch mappings")
+        return []
 
 
 st.title("Healthcare Application")
@@ -77,14 +78,16 @@ else:
     else:
         st.info("No doctor data found.")
 
-
     # display mapping
-    mappings = fetch_mappings(st.session_state.token)
-    st.subheader("Patient-Doctor Mappings")
-    if mappings:
-        st.dataframe(mappings)  # Shows patient_name, doctor_name and other info
-    else:
-        st.info("No patient-doctor mappings found.")
+    # mappings = fetch_mappings(st.session_state.token)
+    # st.subheader("Patient-Doctor Mappings")
+    # if mappings:
+    #     st.dataframe(mappings)  # Shows patient_name, doctor_name and other info
+    # else:
+    #     st.info("No patient-doctor mappings found.")
+
+
+
 
     patient_options = {p["id"]: p["name"] for p in patients}
     selected_patient_id = st.selectbox("Select Patient", options=list(patient_options.keys()),
